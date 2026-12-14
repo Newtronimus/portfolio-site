@@ -1,0 +1,171 @@
+# Pages CMS configuration: gives this site a visual editor at https://app.pagescms.org
+# Uploaded images and videos are saved into media/
+
+media:
+  input: media
+  output: media
+
+content:
+  - name: site
+    label: Site info
+    type: file
+    path: site.json
+    format: json
+    fields:
+      - name: name
+        label: Your name
+        type: string
+        required: true
+      - name: role
+        label: Small line above your name
+        type: string
+      - name: tagline
+        label: Tagline
+        type: text
+      - name: bio
+        label: About you
+        description: Leave an empty line between paragraphs.
+        type: text
+      - name: tools
+        label: Tools
+        type: string
+        list: true
+      - name: email
+        label: Contact email
+        type: string
+      - name: socials
+        label: Social links
+        type: object
+        list: true
+        fields:
+          - name: label
+            label: Name (e.g. Instagram)
+            type: string
+          - name: url
+            label: Link
+            type: string
+      - name: reel
+        label: Showreel (button appears once a video is set)
+        type: object
+        fields:
+          - name: type
+            label: Where is it hosted?
+            type: select
+            options:
+              values:
+                - { value: youtube, label: YouTube }
+                - { value: vimeo, label: Vimeo }
+                - { value: file, label: Uploaded video file }
+          - name: id
+            label: YouTube or Vimeo video ID
+            description: "The code at the end of the link, e.g. youtube.com/watch?v=THIS_PART or vimeo.com/THIS_PART"
+            type: string
+          - name: src
+            label: Or upload a video file
+            type: file
+      - name: heroLoop
+        label: Short silent loop shown under your name (optional, 16:9 mp4, under 5 MB)
+        type: file
+
+  - name: projects
+    label: Projects
+    type: file
+    path: projects.json
+    format: json
+    fields:
+      - name: projects
+        label: Projects (shown on the site in this order)
+        type: object
+        list: true
+        fields:
+          - name: title
+            label: Title
+            type: string
+            required: true
+          - name: slug
+            label: Web address name
+            description: "Lowercase with dashes, no spaces, must be unique, e.g. glass-garden"
+            type: string
+            required: true
+          - name: type
+            label: Kind of work
+            type: select
+            options:
+              values:
+                - { value: motion, label: Motion (video) }
+                - { value: still, label: Still (image) }
+          - name: category
+            label: Category (e.g. Poster, Title sequence)
+            type: string
+          - name: year
+            label: Year
+            type: string
+          - name: tools
+            label: Tools used
+            type: string
+            list: true
+          - name: thumb
+            label: Grid thumbnail (4:3 crop looks best)
+            type: image
+          - name: loop
+            label: Hover preview loop (optional short silent mp4)
+            type: file
+          - name: video
+            label: Main video (motion pieces)
+            type: object
+            fields:
+              - name: type
+                label: Where is it hosted?
+                type: select
+                options:
+                  values:
+                    - { value: youtube, label: YouTube }
+                    - { value: vimeo, label: Vimeo }
+                    - { value: file, label: Uploaded video file }
+              - name: id
+                label: YouTube or Vimeo video ID
+                type: string
+              - name: src
+                label: Or upload a video file
+                type: file
+              - name: ratio
+                label: Shape
+                type: select
+                options:
+                  values:
+                    - { value: "16/9", label: Landscape 16:9 }
+                    - { value: "9/16", label: Vertical 9:16 }
+                    - { value: "4/5", label: Portrait 4:5 }
+                    - { value: "1/1", label: Square }
+          - name: images
+            label: Full-size images (stills)
+            type: image
+            list: true
+          - name: description
+            label: Description
+            description: Leave an empty line between paragraphs.
+            type: text
+          - name: beforeAfter
+            label: Before / after slider (optional)
+            type: object
+            fields:
+              - name: before
+                label: Before image
+                type: image
+              - name: after
+                label: After image
+                type: image
+              - name: caption
+                label: Caption
+                type: string
+          - name: process
+            label: Process shots (optional)
+            type: object
+            list: true
+            fields:
+              - name: src
+                label: Image
+                type: image
+              - name: caption
+                label: Caption
+                type: string

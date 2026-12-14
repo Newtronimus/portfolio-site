@@ -1,0 +1,238 @@
+{
+  "projects": [
+    {
+      "title": "Neon Requiem",
+      "slug": "neon-requiem",
+      "type": "motion",
+      "category": "Title sequence",
+      "year": "2026",
+      "tools": [
+        "After Effects",
+        "Photoshop"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "Two or three sentences: what this is, what inspired it, and what you were going for.\n\nThen the interesting bit: the hardest part to get right, a technique you figured out, or what you'd do differently next time.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": [
+        {
+          "src": "",
+          "caption": "Style frames built in Photoshop first"
+        },
+        {
+          "src": "",
+          "caption": "Type animation blocked out in After Effects"
+        },
+        {
+          "src": "",
+          "caption": "Final grade and glow pass"
+        }
+      ]
+    },
+    {
+      "title": "Glass Garden",
+      "slug": "glass-garden",
+      "type": "still",
+      "category": "Photo manipulation",
+      "year": "2026",
+      "tools": [
+        "Photoshop"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "A composite built from a dozen photos. Say where the source images came from and how you blended them.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": "Original photo vs. final composite"
+      },
+      "process": []
+    },
+    {
+      "title": "Signal Lost",
+      "slug": "signal-lost",
+      "type": "motion",
+      "category": "Glitch edit",
+      "year": "2026",
+      "tools": [
+        "After Effects",
+        "Premiere Pro"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "9/16"
+      },
+      "images": [],
+      "description": "A vertical edit made for social. Vertical videos are shown at phone shape on desktop too.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
+      "title": "Tidal",
+      "slug": "tidal",
+      "type": "still",
+      "category": "Poster series",
+      "year": "2025",
+      "tools": [
+        "Photoshop",
+        "Illustrator"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "A series of three posters. Add each one to the images list and they'll stack on the project page.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
+      "title": "Kinetic Type Study",
+      "slug": "kinetic-type",
+      "type": "motion",
+      "category": "Motion graphics",
+      "year": "2025",
+      "tools": [
+        "After Effects"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "vimeo",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "Short experiments animating type to music.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
+      "title": "Overgrown",
+      "slug": "overgrown",
+      "type": "still",
+      "category": "Composite",
+      "year": "2025",
+      "tools": [
+        "Photoshop",
+        "Lightroom"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "A city street taken over by nature.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": [
+        {
+          "src": "",
+          "caption": "Base plate"
+        },
+        {
+          "src": "",
+          "caption": "Masking the foliage layers"
+        }
+      ]
+    },
+    {
+      "title": "Afterimage",
+      "slug": "afterimage",
+      "type": "motion",
+      "category": "VFX compositing",
+      "year": "2025",
+      "tools": [
+        "After Effects"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "Tracking and compositing practice: adding effects into real footage.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
+      "title": "Low Orbit",
+      "slug": "low-orbit",
+      "type": "still",
+      "category": "Album art concept",
+      "year": "2024",
+      "tools": [
+        "Photoshop"
+      ],
+      "thumb": "",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "Cover art concept for an imaginary record.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    }
+  ]
+}

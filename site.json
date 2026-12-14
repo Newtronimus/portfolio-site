@@ -1,0 +1,34 @@
+{
+  "name": "Your Name",
+  "role": "Photoshop · After Effects",
+  "tagline": "Digital artist making photo manipulations, posters and motion graphics.",
+  "bio": "I'm a digital artist who likes building worlds that don't quite exist: surreal composites in Photoshop and moving pieces in After Effects.\n\nWrite a couple of lines here about what you love making, what you're learning right now, and what kind of projects you'd like to work on.",
+  "tools": [
+    "Photoshop",
+    "After Effects",
+    "Premiere Pro",
+    "Illustrator",
+    "Lightroom"
+  ],
+  "email": "hello@yourdomain.com",
+  "socials": [
+    {
+      "label": "Instagram",
+      "url": "https://instagram.com/yourhandle"
+    },
+    {
+      "label": "Vimeo",
+      "url": "https://vimeo.com/yourhandle"
+    },
+    {
+      "label": "Behance",
+      "url": ""
+    }
+  ],
+  "reel": {
+    "type": "youtube",
+    "id": "",
+    "src": ""
+  },
+  "heroLoop": ""
+}
