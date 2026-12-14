@@ -48,6 +48,21 @@
     $$(".js-year").forEach(el => (el.textContent = new Date().getFullYear()));
     if (document.body.dataset.page === "home" && S.name) document.title = `${S.name} | Portfolio`;
   }
+  function themeToggle() {
+    const b = $(".theme-toggle"); if (!b) return;
+    const root = document.documentElement;
+    const sync = () => {
+      const dark = root.dataset.theme !== "light";
+      b.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+      const m = $('meta[name="theme-color"]'); if (m) m.content = dark ? "#0e0e0d" : "#ffffff";
+    };
+    b.addEventListener("click", () => {
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      sync();
+    });
+    sync();
+  }
   function header() {
     const h = $(".site-header"); if (!h) return;
     const on = () => h.classList.toggle("scrolled", window.scrollY > 24);
@@ -297,6 +312,7 @@
 
   fillSite();
   header();
+  themeToggle();
   const page = document.body.dataset.page;
   if (page === "home") home();
   else if (page === "project") project();

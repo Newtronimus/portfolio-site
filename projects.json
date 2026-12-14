@@ -83,12 +83,11 @@
           ]
         },
         {
-          "title": "Fixtures and features",
-          "note": "Season fixtures, plus a Pepper with Praise interview post made for SUVC.",
+          "title": "Fixtures",
+          "note": "Season fixture posts: the full list and the NVL cover.",
           "images": [
             "media/svc-fixtures-list.jpg",
-            "media/svc-fixtures-nvl.jpg",
-            "media/suvc-pepper-with-praise.jpg"
+            "media/svc-fixtures-nvl.jpg"
           ]
         }
       ],
