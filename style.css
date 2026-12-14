@@ -135,9 +135,9 @@ h2 { font-size: clamp(2.2rem, 6vw, 4rem); line-height: .9; margin: 0; }
 }
 /* desktop: name on one line, face framed above it */
 @media (min-width: 900px) {
-  .hero.has-photo .hero-photo { left: 40%; background-position: center 42%;
-    -webkit-mask-image: linear-gradient(to right, transparent, #000 30%); mask-image: linear-gradient(to right, transparent, #000 30%); }
-  .hero.has-photo .hero-photo::after { background: rgba(10, 10, 10, .25); }
+  .hero.has-photo .hero-photo { left: 50%; right: auto; width: min(66vh, 70vw); transform: translateX(-50%); background-position: center top; background-size: cover;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent); }
+  .hero.has-photo .hero-photo::after { background: rgba(10, 10, 10, .2); }
   .hero.has-photo .hero-title { font-size: clamp(4rem, 10.5vw, 13rem); white-space: nowrap; }
 }
 
