@@ -63,6 +63,9 @@ content:
           - name: src
             label: Or upload a video file
             type: file
+      - name: heroImage
+        label: Photo behind your name (optional)
+        type: image
       - name: heroLoop
         label: Short silent loop shown under your name (optional, 16:9 mp4, under 5 MB)
         type: file
@@ -104,6 +107,9 @@ content:
             label: Tools used
             type: string
             list: true
+          - name: featured
+            label: Featured (shown full width at the top of the grid, use a wide image as thumbnail)
+            type: boolean
           - name: thumb
             label: Grid thumbnail (4:3 crop looks best)
             type: image
