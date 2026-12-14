@@ -90,7 +90,7 @@
   /* ---------- home page ---------- */
   function card(p, i) {
     const loop = p.loop && !reduceMotion ? `<video class="loop" src="${esc(p.loop)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : "";
-    return `<a class="card" href="project.html?p=${encodeURIComponent(p.slug)}" data-type="${esc(p.type)}">
+    return `<a class="card${p.featured ? " featured" : ""}" href="project.html?p=${encodeURIComponent(p.slug)}" data-type="${esc(p.type)}">
       <div class="card-media">${img(p.thumb, p.title, p.slug, p.colors, "")}${loop}
         <span class="badge">${p.type === "motion" ? '<i class="play" aria-hidden="true"></i>' : ""}${esc(typeLabel(p.type))}</span>
       </div>
@@ -125,6 +125,11 @@
   }
 
   function home() {
+    if (S.heroImage) {
+      const hero = $(".hero");
+      $(".hero-photo", hero).style.backgroundImage = `url("${encodeURI(S.heroImage)}")`;
+      hero.classList.add("has-photo");
+    }
     if (S.heroLoop) {
       $(".hero-inner").insertAdjacentHTML("afterend", `<div class="hero-media"><video src="${esc(S.heroLoop)}"${reduceMotion ? " controls" : " autoplay"} muted loop playsinline></video></div>`);
     }

@@ -10,8 +10,8 @@
         "Photoshop",
         "Premiere Pro"
       ],
-      "thumb": "media/svc-thumb.jpg",
-      "loop": "media/svc-mvp-loop.mp4",
+      "thumb": "media/svc-season-banner.jpg",
+      "loop": "",
       "video": {
         "type": "file",
         "id": "",
@@ -36,7 +36,8 @@
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "featured": true
     },
     {
       "title": "Neon Requiem",
@@ -76,7 +77,8 @@
           "src": "",
           "caption": "Final grade and glow pass"
         }
-      ]
+      ],
+      "featured": false
     },
     {
       "title": "Glass Garden",
@@ -102,7 +104,8 @@
         "after": "",
         "caption": "Original photo vs. final composite"
       },
-      "process": []
+      "process": [],
+      "featured": false
     },
     {
       "title": "Signal Lost",
@@ -129,7 +132,8 @@
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "featured": false
     },
     {
       "title": "Tidal",
@@ -156,7 +160,8 @@
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "featured": false
     },
     {
       "title": "Kinetic Type Study",
@@ -182,7 +187,8 @@
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "featured": false
     },
     {
       "title": "Overgrown",
@@ -218,7 +224,8 @@
           "src": "",
           "caption": "Masking the foliage layers"
         }
-      ]
+      ],
+      "featured": false
     },
     {
       "title": "Afterimage",
@@ -244,7 +251,8 @@
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "featured": false
     },
     {
       "title": "Low Orbit",
@@ -270,7 +278,8 @@
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "featured": false
     }
   ]
 }

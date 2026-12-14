@@ -1,6 +1,6 @@
 {
-  "name": "Your Name",
-  "role": "Photoshop · After Effects",
+  "name": "Caleb Pacheco",
+  "role": "Photoshop \u00b7 After Effects",
   "tagline": "Digital artist making photo manipulations, posters and motion graphics.",
   "bio": "I'm a digital artist who likes building worlds that don't quite exist: surreal composites in Photoshop and moving pieces in After Effects.\n\nWrite a couple of lines here about what you love making, what you're learning right now, and what kind of projects you'd like to work on.",
   "tools": [
@@ -30,5 +30,6 @@
     "id": "",
     "src": ""
   },
-  "heroLoop": ""
+  "heroLoop": "",
+  "heroImage": "media/hero-caleb.jpg"
 }
