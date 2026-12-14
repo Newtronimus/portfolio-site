@@ -196,7 +196,7 @@ content:
                 type: image
                 list: true
           - name: carousel
-            label: Carousel post (optional)
+            label: Carousel post (optional, shown as a drag strip)
             type: object
             fields:
               - name: title
@@ -212,6 +212,24 @@ content:
                 label: Individual slides
                 type: image
                 list: true
+          - name: carousels
+            label: More carousels (each is a drag strip)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+              - name: note
+                label: Short note
+                type: string
+              - name: slides
+                label: Slides (in order)
+                type: image
+                list: true
+          - name: bgVideo
+            label: Background video behind the project title (optional, muted loop)
+            type: file
           - name: comparisonsTitle
             label: Heading above before/after sliders
             type: string
