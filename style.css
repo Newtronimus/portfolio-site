@@ -192,6 +192,10 @@ section.contact { padding-top: 0; }
 .embed iframe, .embed video, .embed > .ph { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .zoom { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: var(--radius); overflow: hidden; }
 .zoom img { width: 100%; height: auto; }
+.p-media:has(.embed.vertical):has(.p-gallery) { gap: clamp(1.5rem, 4vw, 3rem); }
+.p-gallery { display: grid; gap: clamp(.5rem, 1.5vw, 1rem); grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 900px) { .p-gallery { grid-template-columns: repeat(3, 1fr); } }
+.p-gallery .zoom.wide { grid-column: 1 / -1; }
 
 .p-text { max-width: 60ch; margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
 .p-text p { font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.55; margin: 0 0 1.1rem; }

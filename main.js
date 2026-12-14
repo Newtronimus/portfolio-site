@@ -38,7 +38,7 @@
     let inner;
     if (v.type === "youtube") inner = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(v.id)}?rel=0&playsinline=1${autoplay ? "&autoplay=1" : ""}" title="${esc(title)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     else if (v.type === "vimeo") inner = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(v.id)}?dnt=1&title=0&byline=0&portrait=0${autoplay ? "&autoplay=1" : ""}" title="${esc(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-    else inner = `<video src="${esc(v.src)}"${v.poster ? ` poster="${esc(v.poster)}"` : ""} controls playsinline preload="metadata"${autoplay ? " autoplay" : ""}></video>`;
+    else inner = `<video src="${esc(v.src)}" poster="${esc(v.poster || String(v.src).replace(/\.(mp4|mov|webm)$/i, "-poster.jpg"))}" controls playsinline preload="metadata"${autoplay ? " autoplay" : ""}></video>`;
     return `<div class="embed${r.h > r.w ? " vertical" : ""}" style="aspect-ratio:${r.w}/${r.h}">${inner}</div>`;
   }
 
@@ -173,8 +173,11 @@
     }
     const images = (p.images || []).filter(Boolean);
     if (images.length) {
+      const gallery = images.length > 2;
+      if (gallery) media += `<div class="p-gallery">`;
       media += images.map((src, n) => `<button class="zoom" type="button" data-src="${esc(src)}" aria-label="View image ${n + 1} full size">
-        <img src="${esc(src)}" alt="${esc(p.title)}${images.length > 1 ? ` (image ${n + 1})` : ""}"${n ? ' loading="lazy"' : ""} decoding="async"></button>`).join("");
+        <img src="${esc(src)}" alt="${esc(p.title)}${images.length > 1 ? ` (image ${n + 1})` : ""}"${n ? ' loading="lazy"' : ""} decoding="async"${gallery ? ' onload="if(this.naturalWidth>this.naturalHeight*1.5)this.parentNode.classList.add(\'wide\')"' : ""}></button>`).join("");
+      if (gallery) media += `</div>`;
     } else if (p.type !== "motion") {
       media += `<div class="ph-box">${ph(p.slug, p.colors, "Add your image in the editor")}</div>`;
     }

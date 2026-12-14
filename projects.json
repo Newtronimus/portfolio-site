@@ -1,6 +1,44 @@
 {
   "projects": [
     {
+      "title": "SVC Media",
+      "slug": "svc-media",
+      "type": "motion",
+      "category": "Social media for Southampton Volleyball Club",
+      "year": "2026",
+      "tools": [
+        "Photoshop",
+        "Premiere Pro"
+      ],
+      "thumb": "media/svc-thumb.jpg",
+      "loop": "media/svc-mvp-loop.mp4",
+      "video": {
+        "type": "file",
+        "id": "",
+        "src": "media/svc-mvp-lucas-wan.mp4",
+        "ratio": "9/16"
+      },
+      "images": [
+        "media/svc-season-banner.jpg",
+        "media/svc-match-day-rematch.jpg",
+        "media/svc-mvp-caleb-mota.jpg",
+        "media/svc-match-day-m2.jpg",
+        "media/svc-match-day-w1.jpg",
+        "media/svc-nvl-results-mvp.jpg",
+        "media/svc-match-day-double-header.jpg",
+        "media/svc-coach-luke-wiltshire.jpg",
+        "media/svc-committee-caleb.jpg",
+        "media/svc-mens-fixtures.jpg"
+      ],
+      "description": "As Social Media Developer for Southampton Volleyball Club, I design the club's Instagram content for the 2026/27 season: match-day announcements, results and score posts, fixtures, MVP reveals and the Meet the Committee and Meet the Coaches series.\n\nEvery post starts from team photos that I cut out and composite in Photoshop, built on a shared system of red and black, grid textures and heavy outlined type so the feed reads as one identity. MVP reveals are edited as short vertical videos in Premiere Pro.",
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
       "title": "Neon Requiem",
       "slug": "neon-requiem",
       "type": "motion",
