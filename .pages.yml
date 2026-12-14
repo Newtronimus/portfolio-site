@@ -151,6 +151,84 @@ content:
             label: Description
             description: Leave an empty line between paragraphs.
             type: text
+          - name: videosTitle
+            label: Heading above the video row (e.g. MVP reveals)
+            type: string
+          - name: videos
+            label: Video row (vertical clips shown side by side)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Title
+                type: string
+              - name: note
+                label: Short note (e.g. what you did)
+                type: string
+              - name: src
+                label: Video file (mp4)
+                type: file
+              - name: poster
+                label: Cover image
+                type: image
+              - name: ratio
+                label: Shape
+                type: select
+                options:
+                  values:
+                    - { value: "9/16", label: Vertical 9:16 }
+                    - { value: "16/9", label: Landscape 16:9 }
+                    - { value: "4/5", label: Portrait 4:5 }
+                    - { value: "1/1", label: Square }
+          - name: sections
+            label: Image series (each gets its own heading and grid)
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Heading
+                type: string
+              - name: note
+                label: Short note
+                type: string
+              - name: images
+                label: Images
+                type: image
+                list: true
+          - name: carousel
+            label: Carousel post (optional)
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+              - name: note
+                label: Short note
+                type: string
+              - name: panorama
+                label: Full panorama image
+                type: image
+              - name: slides
+                label: Individual slides
+                type: image
+                list: true
+          - name: comparisonsTitle
+            label: Heading above before/after sliders
+            type: string
+          - name: comparisons
+            label: Before / after sliders
+            type: object
+            list: true
+            fields:
+              - name: before
+                label: Before
+                type: image
+              - name: after
+                label: After
+                type: image
+              - name: caption
+                label: Caption
+                type: string
           - name: beforeAfter
             label: Before / after slider (optional)
             type: object
