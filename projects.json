@@ -4,40 +4,185 @@
       "title": "SVC Media",
       "slug": "svc-media",
       "type": "motion",
+      "featured": true,
       "category": "Social media for Southampton Volleyball Club",
       "year": "2026",
       "tools": [
+        "After Effects",
         "Photoshop",
-        "Premiere Pro"
+        "Lightroom"
       ],
       "thumb": "media/svc-season-banner.jpg",
-      "loop": "",
+      "loop": "media/svc-mvp-loop.mp4",
       "video": {
         "type": "file",
         "id": "",
-        "src": "media/svc-mvp-weronika.mp4",
+        "src": "",
         "ratio": "9/16"
       },
-      "images": [
-        "media/svc-season-banner.jpg",
-        "media/svc-match-day-rematch.jpg",
-        "media/svc-mvp-caleb-mota.jpg",
-        "media/svc-match-day-m2.jpg",
-        "media/svc-match-day-w1.jpg",
-        "media/svc-nvl-results-mvp.jpg",
-        "media/svc-match-day-double-header.jpg",
-        "media/svc-coach-luke-wiltshire.jpg",
-        "media/svc-committee-caleb.jpg",
-        "media/svc-mens-fixtures.jpg"
+      "images": [],
+      "description": "As Social Media Developer for Southampton Volleyball Club, I design the club's Instagram content for the 2026/27 season: MVP reveal videos, match-day announcements, results and scores, and the Meet the Club series.\n\nThe MVP reveals are animated in After Effects. For Kai Lambon's double MVP I built a 3D scene and flew the camera through it, then composited the cut-out players and kinetic type on top. The posts start from team photos I cut out and composite in Photoshop, all built on one system of red and black, grid textures and heavy outlined type, so the feed reads as a single identity.",
+      "videosTitle": "MVP reveals",
+      "videos": [
+        {
+          "title": "Kai Lambon, double MVP",
+          "note": "3D camera fly-through and compositing in After Effects",
+          "src": "media/svc-mvp-kai.mp4",
+          "poster": "media/svc-mvp-kai-poster.jpg",
+          "ratio": "9/16"
+        },
+        {
+          "title": "Weronika Skierkowska, MVP",
+          "note": "Animated type and results card in After Effects",
+          "src": "media/svc-mvp-weronika.mp4",
+          "poster": "media/svc-mvp-weronika-poster.jpg",
+          "ratio": "9/16"
+        }
       ],
-      "description": "As Social Media Developer for Southampton Volleyball Club, I design the club's Instagram content for the 2026/27 season: match-day announcements, results and score posts, fixtures, MVP reveals and the Meet the Committee and Meet the Coaches series.\n\nEvery post starts from team photos that I cut out and composite in Photoshop, built on a shared system of red and black, grid textures and heavy outlined type so the feed reads as one identity. MVP reveals are edited as short vertical videos in Premiere Pro.",
+      "sections": [
+        {
+          "title": "Season launch",
+          "note": "Wide banner that opened the 2026/27 season.",
+          "images": [
+            "media/svc-season-banner.jpg"
+          ]
+        },
+        {
+          "title": "Match day",
+          "note": "One template, adapted for each team's fixtures.",
+          "images": [
+            "media/svc-match-day-rematch.jpg",
+            "media/svc-match-day-w1.jpg",
+            "media/svc-match-day-w2.jpg"
+          ]
+        },
+        {
+          "title": "Results and MVPs",
+          "note": "Result cards that put the match MVP up front.",
+          "images": [
+            "media/svc-mvp-caleb-mota.jpg",
+            "media/svc-mvp-denis-viktorov.jpg",
+            "media/svc-results-w2.jpg"
+          ]
+        },
+        {
+          "title": "Final scores",
+          "note": "Set-by-set scores over the team photo.",
+          "images": [
+            "media/svc-score-m1-game6.jpg",
+            "media/svc-score-m1-game4.jpg",
+            "media/svc-score-w1-game5.jpg"
+          ]
+        },
+        {
+          "title": "Meet the club",
+          "note": "Introductions for the committee and coaches.",
+          "images": [
+            "media/svc-committee-katya.jpg",
+            "media/svc-committee-stash.jpg",
+            "media/svc-coach-luke-wiltshire.jpg"
+          ]
+        }
+      ],
+      "carousel": {
+        "title": "Carousel post",
+        "note": "A six-slide Instagram carousel for the Men's Second team, designed as one continuous panorama so the neon type and players run across every swipe.",
+        "panorama": "media/svc-carousel-panorama.jpg",
+        "slides": [
+          "media/svc-carousel-1.jpg",
+          "media/svc-carousel-2.jpg",
+          "media/svc-carousel-3.jpg",
+          "media/svc-carousel-4.jpg",
+          "media/svc-carousel-5.jpg",
+          "media/svc-carousel-6.jpg"
+        ]
+      },
       "beforeAfter": {
         "before": "",
         "after": "",
         "caption": ""
       },
-      "process": [],
-      "featured": true
+      "process": []
+    },
+    {
+      "title": "Colour grading",
+      "slug": "colour-grading",
+      "type": "still",
+      "featured": false,
+      "category": "Photo grading in Lightroom",
+      "year": "2026",
+      "tools": [
+        "Lightroom"
+      ],
+      "thumb": "media/grade-thumb.jpg",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "Match photos from SVC Men's First vs Cambridge, shot in RAW and graded in Lightroom.\n\nSports halls light everything a cold, flat blue. In each photo I corrected the white balance, warmed the skin tones and the wooden floor, brought the club reds back to full strength and added contrast so the players stand out from the background. Drag each slider to compare the untouched RAW file with the final grade.",
+      "comparisonsTitle": "Before / after",
+      "comparisons": [
+        {
+          "before": "media/grade-06-before.jpg",
+          "after": "media/grade-06-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-01-before.jpg",
+          "after": "media/grade-01-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-02-before.jpg",
+          "after": "media/grade-02-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-03-before.jpg",
+          "after": "media/grade-03-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-04-before.jpg",
+          "after": "media/grade-04-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-05-before.jpg",
+          "after": "media/grade-05-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-07-before.jpg",
+          "after": "media/grade-07-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-08-before.jpg",
+          "after": "media/grade-08-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-09-before.jpg",
+          "after": "media/grade-09-after.jpg",
+          "caption": ""
+        },
+        {
+          "before": "media/grade-10-before.jpg",
+          "after": "media/grade-10-after.jpg",
+          "caption": ""
+        }
+      ],
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
     },
     {
       "title": "Neon Requiem",

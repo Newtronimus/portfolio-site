@@ -226,6 +226,26 @@ section.contact { padding-top: 0; }
 .p-gallery { display: grid; gap: clamp(.5rem, 1.5vw, 1rem); grid-template-columns: repeat(2, 1fr); }
 @media (min-width: 900px) { .p-gallery { grid-template-columns: repeat(3, 1fr); } }
 .p-gallery .zoom.wide { grid-column: 1 / -1; }
+.p-note { color: var(--muted); margin: -.5rem 0 1.25rem; max-width: 60ch; }
+.p-videos { display: grid; gap: clamp(.75rem, 2vw, 1.25rem); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.p-videos.n1 { grid-template-columns: minmax(0, 420px); justify-content: center; }
+.p-videos.n2 { max-width: 760px; margin-inline: auto; }
+@media (min-width: 900px) { .p-videos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-videos.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.p-videos .embed.vertical { max-width: none; }
+.p-videos figcaption { line-height: 1.4; }
+.p-videos figcaption strong { color: var(--text); }
+.pano { margin-bottom: 1rem; }
+.car-track { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior-x: contain; }
+.car-track::-webkit-scrollbar { display: none; }
+.car-slide { flex: 0 0 min(78%, 340px); scroll-snap-align: start; margin: 0; }
+.car-slide img { width: 100%; height: auto; border-radius: var(--radius); }
+.car-ctl { display: flex; align-items: center; gap: .75rem; margin-top: 1rem; }
+.car-ctl button { width: 44px; height: 44px; border: 2px solid var(--text); background: var(--bg); color: var(--text); cursor: pointer; font-size: 1.1rem; border-radius: var(--radius); }
+.car-ctl button:hover { background: var(--text); color: var(--bg); }
+.car-count { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.5em; text-align: center; }
+.car-hint { color: var(--muted); font-size: .85rem; margin-left: auto; }
+.p-compare { display: grid; gap: clamp(1rem, 2vw, 1.5rem); grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); }
+.p-compare figure.wide { grid-column: 1 / -1; }
 
 .p-text { max-width: 60ch; margin: clamp(2rem, 5vw, 3.5rem) 0 0; }
 .p-text p { font-size: clamp(1.1rem, 1.8vw, 1.3rem); line-height: 1.55; margin: 0 0 1.1rem; }

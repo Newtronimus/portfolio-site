@@ -158,6 +158,24 @@
   }
 
   /* ---------- project page ---------- */
+  /* shared pieces for project pages */
+  const WIDE = `onload="if(this.naturalWidth>this.naturalHeight*1.5)this.closest('.zoom').classList.add('wide')"`;
+  const zoomImg = (src, alt, lazy = true) => `<button class="zoom" type="button" data-src="${esc(src)}" aria-label="View full size">
+    <img src="${esc(src)}" alt="${esc(alt)}"${lazy ? ' loading="lazy"' : ""} decoding="async" ${WIDE}></button>`;
+  const BA_FIT = `onload="var b=this.closest('.ba');b.style.aspectRatio=this.naturalWidth+'/'+this.naturalHeight;if(this.naturalWidth>this.naturalHeight)b.closest('figure').classList.add('wide')"`;
+  function baFigure(x, seed, colors) {
+    const after = x.after ? `<img src="${esc(x.after)}" alt="After" loading="lazy" decoding="async" ${BA_FIT}>` : ph(seed, colors);
+    const before = x.before ? `<img src="${esc(x.before)}" alt="Before" loading="lazy" decoding="async">` : ph(seed, colors, "", "is-before");
+    return `<figure><div class="ba" style="aspect-ratio:${esc(x.ratio || "2/3")}">
+        <div class="ba-layer">${after}</div>
+        <div class="ba-layer ba-before">${before}</div>
+        <div class="ba-line" aria-hidden="true"><span></span></div>
+        <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
+        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
+      </div>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ""}</figure>`;
+  }
+
+  /* ---------- project page ---------- */
   function project() {
     const root = $("#project");
     const slug = new URLSearchParams(location.search).get("p");
@@ -171,38 +189,44 @@
 
     const meta = [["Type", p.category || typeLabel(p.type)], ["Year", p.year], ["Tools", (p.tools || []).filter(Boolean).join(", ")], ["Client", p.client]].filter(m => m[1]);
 
+    const vids = (p.videos || []).filter(v => v && v.src);
+    const comps = (p.comparisons || []).filter(x => x && x.before && x.after);
+    const secs = (p.sections || []).map(s => ({ ...s, images: (s && s.images || []).filter(Boolean) })).filter(s => s.images.length);
+    const car = p.carousel || {};
+    const slides = (car.slides || []).filter(Boolean);
+
     let media = "";
-    if (p.type === "motion" || hasVideo(p.video)) {
-      if (hasVideo(p.video)) media += videoEmbed(p.video, p.title);
-      else { const r = ratioOf(p.video); media += `<div class="embed${r.h > r.w ? " vertical" : ""}" style="aspect-ratio:${r.w}/${r.h}">${ph(p.slug, p.colors, "Add your video in the editor")}</div>`; }
-    }
+    if (hasVideo(p.video)) media += videoEmbed(p.video, p.title);
+    else if (p.type === "motion" && !vids.length) { const r = ratioOf(p.video); media += `<div class="embed${r.h > r.w ? " vertical" : ""}" style="aspect-ratio:${r.w}/${r.h}">${ph(p.slug, p.colors, "Add your video in the editor")}</div>`; }
     const images = (p.images || []).filter(Boolean);
-    if (images.length) {
-      const gallery = images.length > 2;
-      if (gallery) media += `<div class="p-gallery">`;
-      media += images.map((src, n) => `<button class="zoom" type="button" data-src="${esc(src)}" aria-label="View image ${n + 1} full size">
-        <img src="${esc(src)}" alt="${esc(p.title)}${images.length > 1 ? ` (image ${n + 1})` : ""}"${n ? ' loading="lazy"' : ""} decoding="async"${gallery ? ' onload="if(this.naturalWidth>this.naturalHeight*1.5)this.parentNode.classList.add(\'wide\')"' : ""}></button>`).join("");
-      if (gallery) media += `</div>`;
-    } else if (p.type !== "motion") {
-      media += `<div class="ph-box">${ph(p.slug, p.colors, "Add your image in the editor")}</div>`;
-    }
+    if (images.length > 2) media += `<div class="p-gallery">${images.map((src, n) => zoomImg(src, `${p.title} (image ${n + 1})`, n > 0)).join("")}</div>`;
+    else if (images.length) media += images.map((src, n) => zoomImg(src, p.title, n > 0)).join("");
+    else if (p.type !== "motion" && !secs.length && !comps.length && !slides.length && !car.panorama) media += `<div class="ph-box">${ph(p.slug, p.colors, "Add your image in the editor")}</div>`;
+
+    const vidHtml = vids.length ? `<section class="p-section"><h2>${esc(p.videosTitle || "Videos")}</h2>
+      <div class="p-videos n${Math.min(vids.length, 4)}">${vids.map(v => `<figure>${videoEmbed({ type: "file", src: v.src, poster: v.poster, ratio: v.ratio || "9/16" }, v.title || p.title)}${
+        v.title ? `<figcaption><strong>${esc(v.title)}</strong>${v.note ? `<br>${esc(v.note)}` : ""}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
 
     const desc = paras(p.description).map(t => `<p>${esc(t)}</p>`).join("");
 
+    const secHtml = secs.map(s => `<section class="p-section"><h2>${esc(s.title || "")}</h2>${s.note ? `<p class="p-note">${esc(s.note)}</p>` : ""}
+      <div class="p-gallery">${s.images.map((src, n) => zoomImg(src, `${s.title || p.title} (${n + 1})`)).join("")}</div></section>`).join("");
+
+    const carHtml = (car.panorama || slides.length) ? `<section class="p-section"><h2>${esc(car.title || "Carousel")}</h2>${car.note ? `<p class="p-note">${esc(car.note)}</p>` : ""}
+      ${car.panorama ? `<div class="pano">${zoomImg(car.panorama, "Carousel as one panorama")}</div>` : ""}
+      ${slides.length ? `<div class="car"><div class="car-track" tabindex="0" aria-label="Carousel slides">${slides.map((s, n) =>
+        `<figure class="car-slide"><img src="${esc(s)}" alt="Slide ${n + 1} of ${slides.length}" loading="lazy" decoding="async"></figure>`).join("")}</div>
+        <div class="car-ctl"><button type="button" class="car-prev" aria-label="Previous slide">←</button><span class="car-count">1 / ${slides.length}</span><button type="button" class="car-next" aria-label="Next slide">→</button><span class="car-hint">Swipe or use the arrows</span></div></div>` : ""}</section>` : "";
+
+    const compHtml = comps.length ? `<section class="p-section"><h2>${esc(p.comparisonsTitle || "Before / after")}</h2>${p.comparisonsNote ? `<p class="p-note">${esc(p.comparisonsNote)}</p>` : ""}
+      <div class="p-compare">${comps.map(x => baFigure(x, p.slug, p.colors)).join("")}</div></section>` : "";
+
     const ba = p.beforeAfter && (p.beforeAfter.before || p.beforeAfter.after) ? p.beforeAfter : null;
-    const baHtml = ba ? `<section class="p-section"><h2>Before / after</h2><figure>
-      <div class="ba" style="aspect-ratio:${esc(ba.ratio || "4/3")}">
-        <div class="ba-layer">${img(ba.after, "After", p.slug, p.colors)}</div>
-        <div class="ba-layer ba-before">${ba.before ? img(ba.before, "Before") : ph(p.slug, p.colors, "", "is-before")}</div>
-        <div class="ba-line" aria-hidden="true"><span></span></div>
-        <span class="ba-tag l">Before</span><span class="ba-tag r">After</span>
-        <input type="range" min="0" max="100" value="50" aria-label="Drag to compare before and after">
-      </div>${ba.caption ? `<figcaption>${esc(ba.caption)}</figcaption>` : ""}</figure></section>` : "";
+    const baHtml = ba ? `<section class="p-section"><h2>Before / after</h2>${baFigure(ba, p.slug, p.colors)}</section>` : "";
 
     const steps = (p.process || []).filter(s => s && (s.src || s.caption));
     const proc = steps.length ? `<section class="p-section"><h2>Process</h2><div class="process">${steps.map((s, n) => `<figure>${
-      s.src ? `<button class="zoom" type="button" data-src="${esc(s.src)}" aria-label="View process image full size"><img src="${esc(s.src)}" alt="${esc(s.caption || "Process shot")}" loading="lazy" decoding="async"></button>`
-            : `<div class="ph-box">${ph(p.slug + n, p.colors, "Process shot")}</div>`
+      s.src ? zoomImg(s.src, s.caption || "Process shot") : `<div class="ph-box">${ph(p.slug + n, p.colors, "Process shot")}</div>`
     }${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
 
     const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
@@ -217,14 +241,24 @@
         <h1 class="p-title">${esc(p.title)}</h1>
         <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       </header>
-      <div class="p-media">${media}</div>
+      ${media ? `<div class="p-media">${media}</div>` : ""}
       ${desc ? `<div class="p-text">${desc}</div>` : ""}
-      ${baHtml}${proc}${pager}`;
+      ${vidHtml}${secHtml}${carHtml}${compHtml}${baHtml}${proc}${pager}`;
 
     $$(".ba", root).forEach(b => {
       const r = $("input", b);
       const set = () => b.style.setProperty("--pos", r.value + "%");
       r.addEventListener("input", set); set();
+    });
+    $$(".car", root).forEach(c => {
+      const track = $(".car-track", c), count = $(".car-count", c), n = $$(".car-slide", c).length;
+      const step = () => { const s = $(".car-slide", c); return s ? s.getBoundingClientRect().width + 12 : track.clientWidth; };
+      const idx = () => Math.round(track.scrollLeft / step());
+      const go = d => track.scrollTo({ left: Math.max(0, Math.min(n - 1, idx() + d)) * step(), behavior: reduceMotion ? "auto" : "smooth" });
+      $(".car-prev", c).addEventListener("click", () => go(-1));
+      $(".car-next", c).addEventListener("click", () => go(1));
+      track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } if (e.key === "ArrowRight") { e.preventDefault(); go(1); } });
+      track.addEventListener("scroll", () => { count.textContent = `${Math.min(n, idx() + 1)} / ${n}`; }, { passive: true });
     });
     root.addEventListener("click", e => {
       const z = e.target.closest(".zoom");
