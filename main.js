@@ -203,9 +203,13 @@
     else if (images.length) media += images.map((src, n) => zoomImg(src, p.title, n > 0)).join("");
     else if (p.type !== "motion" && !secs.length && !comps.length && !slides.length && !car.panorama) media += `<div class="ph-box">${ph(p.slug, p.colors, "Add your image in the editor")}</div>`;
 
-    const vidHtml = vids.length ? `<section class="p-section"><h2>${esc(p.videosTitle || "Videos")}</h2>
-      <div class="p-videos n${Math.min(vids.length, 4)}">${vids.map(v => `<figure>${videoEmbed({ type: "file", src: v.src, poster: v.poster, ratio: v.ratio || "9/16" }, v.title || p.title)}${
-        v.title ? `<figcaption><strong>${esc(v.title)}</strong>${v.note ? `<br>${esc(v.note)}` : ""}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
+    const vidFig = v => `<figure>${videoEmbed({ type: "file", src: v.src, poster: v.poster, ratio: v.ratio || "9/16" }, v.title || p.title)}${
+        v.title ? `<figcaption><strong>${esc(v.title)}</strong>${v.note ? `<br>${esc(v.note)}` : ""}</figcaption>` : ""}</figure>`;
+    const groups = [];
+    vids.forEach(v => { const r = v.ratio || "9/16"; let g = groups.find(x => x.r === r); if (!g) groups.push(g = { r, items: [] }); g.items.push(v); });
+    const vidHtml = vids.length ? `<section class="p-section"><h2>${esc(p.videosTitle || "Videos")}</h2>${groups.map(g => {
+        const r = ratioOf({ ratio: g.r }); const tall = r.h / r.w > 1.3;
+        return `<div class="p-videos n${Math.min(g.items.length, tall ? 4 : 3)}${tall ? "" : " feed"}">${g.items.map(vidFig).join("")}</div>`; }).join("")}</section>` : "";
 
     const desc = paras(p.description).map(t => `<p>${esc(t)}</p>`).join("");
 

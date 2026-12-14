@@ -232,6 +232,8 @@ section.contact { padding-top: 0; }
 .p-videos.n2 { max-width: 760px; margin-inline: auto; }
 @media (min-width: 900px) { .p-videos.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .p-videos.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .p-videos .embed.vertical { max-width: none; }
+.p-videos + .p-videos { margin-top: clamp(1.5rem, 4vw, 2.5rem); }
+.p-videos.feed.n2 { max-width: 900px; }
 .p-videos figcaption { line-height: 1.4; }
 .p-videos figcaption strong { color: var(--text); }
 .pano { margin-bottom: 1rem; }

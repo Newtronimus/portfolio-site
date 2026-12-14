@@ -21,7 +21,7 @@
         "ratio": "9/16"
       },
       "images": [],
-      "description": "As Social Media Developer for Southampton Volleyball Club, I design the club's Instagram content for the 2026/27 season: MVP reveal videos, match-day announcements, results and scores, and the Meet the Club series.\n\nThe MVP reveals are animated in After Effects. For Kai Lambon's double MVP I built a 3D scene and flew the camera through it, then composited the cut-out players and kinetic type on top. The posts start from team photos I cut out and composite in Photoshop, all built on one system of red and black, grid textures and heavy outlined type, so the feed reads as a single identity.",
+      "description": "As Social Media Developer for Southampton Volleyball Club, I design the club's Instagram content for the 2026/27 season: MVP reveal videos and animated results posts, match-day announcements, results and scores, and the Meet the Club series.\n\nThe MVP reveals are animated in After Effects. For Kai Lambon's double MVP I built a 3D scene and flew the camera through it, then composited the cut-out players and kinetic type on top. The posts start from team photos I cut out and composite in Photoshop, all built on one system of red and black, grid textures and heavy outlined type, so the feed reads as a single identity.",
       "videosTitle": "MVP reveals",
       "videos": [
         {
@@ -37,6 +37,20 @@
           "src": "media/svc-mvp-weronika.mp4",
           "poster": "media/svc-mvp-weronika-poster.jpg",
           "ratio": "9/16"
+        },
+        {
+          "title": "Denis Viktorov, NVL results MVP",
+          "note": "Animated feed post built from the Photoshop template in After Effects",
+          "src": "media/svc-mvp-denis.mp4",
+          "poster": "media/svc-mvp-denis-poster.jpg",
+          "ratio": "8/9"
+        },
+        {
+          "title": "Caleb Mota, NVL results MVP",
+          "note": "Same After Effects template, re-cut for a second player",
+          "src": "media/svc-mvp-caleb.mp4",
+          "poster": "media/svc-mvp-caleb-poster.jpg",
+          "ratio": "8/9"
         }
       ],
       "sections": [
@@ -54,15 +68,6 @@
             "media/svc-match-day-rematch.jpg",
             "media/svc-match-day-w1.jpg",
             "media/svc-match-day-w2.jpg"
-          ]
-        },
-        {
-          "title": "Results and MVPs",
-          "note": "Result cards that put the match MVP up front.",
-          "images": [
-            "media/svc-mvp-caleb-mota.jpg",
-            "media/svc-mvp-denis-viktorov.jpg",
-            "media/svc-results-w2.jpg"
           ]
         },
         {
