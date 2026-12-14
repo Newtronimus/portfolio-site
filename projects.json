@@ -63,51 +63,96 @@
         },
         {
           "title": "Match day",
-          "note": "One template, adapted for each team's fixtures.",
+          "note": "Six different match-day templates across the club's teams, from the livestream announcement to the glowing away-day version.",
           "images": [
+            "media/svc-md-m1-livestream.jpg",
+            "media/svc-md-m2-double.jpg",
             "media/svc-match-day-rematch.jpg",
+            "media/svc-md-glow.jpg",
             "media/svc-match-day-w1.jpg",
-            "media/svc-match-day-w2.jpg"
+            "media/svc-md-m3-sadva.jpg"
           ]
         },
         {
-          "title": "Final scores",
-          "note": "Set-by-set scores over the team photo.",
+          "title": "Results",
+          "note": "Three ways of reporting a result: the MVP card, the double-header round-up and the final score over the team photo.",
           "images": [
-            "media/svc-score-m1-game6.jpg",
-            "media/svc-score-m1-game4.jpg",
-            "media/svc-score-w1-game5.jpg"
+            "media/svc-results-red-mvp.jpg",
+            "media/svc-results-double-mvp.jpg",
+            "media/svc-score-m1-game6.jpg"
           ]
         },
         {
-          "title": "Meet the club",
-          "note": "Introductions for the committee and coaches.",
+          "title": "Fixtures and features",
+          "note": "Season fixtures, plus a Pepper with Praise interview post made for SUVC.",
           "images": [
-            "media/svc-committee-katya.jpg",
-            "media/svc-committee-stash.jpg",
-            "media/svc-coach-luke-wiltshire.jpg"
+            "media/svc-fixtures-list.jpg",
+            "media/svc-fixtures-nvl.jpg",
+            "media/suvc-pepper-with-praise.jpg"
           ]
         }
       ],
       "carousel": {
-        "title": "Carousel post",
-        "note": "A six-slide Instagram carousel for the Men's Second team, designed as one continuous panorama so the neon type and players run across every swipe.",
-        "panorama": "media/svc-carousel-panorama.jpg",
-        "slides": [
-          "media/svc-carousel-1.jpg",
-          "media/svc-carousel-2.jpg",
-          "media/svc-carousel-3.jpg",
-          "media/svc-carousel-4.jpg",
-          "media/svc-carousel-5.jpg",
-          "media/svc-carousel-6.jpg"
-        ]
+        "title": "",
+        "note": "",
+        "panorama": "",
+        "slides": []
       },
       "beforeAfter": {
         "before": "",
         "after": "",
         "caption": ""
       },
-      "process": []
+      "process": [],
+      "bgVideo": "media/svc-bg-laurence.mp4",
+      "carousels": [
+        {
+          "title": "Men's Second carousel",
+          "note": "Six slides designed as one continuous panorama, so the neon type and players run across every swipe.",
+          "slides": [
+            "media/svc-carousel-1.jpg",
+            "media/svc-carousel-2.jpg",
+            "media/svc-carousel-3.jpg",
+            "media/svc-carousel-4.jpg",
+            "media/svc-carousel-5.jpg",
+            "media/svc-carousel-6.jpg"
+          ]
+        },
+        {
+          "title": "Meet the committee",
+          "note": "Carousel introducing the club committee, one slide per role.",
+          "slides": [
+            "media/svc-committee-01.jpg",
+            "media/svc-committee-02.jpg",
+            "media/svc-committee-03.jpg",
+            "media/svc-committee-04.jpg",
+            "media/svc-committee-05.jpg",
+            "media/svc-committee-06.jpg",
+            "media/svc-committee-07.jpg",
+            "media/svc-committee-08.jpg"
+          ]
+        },
+        {
+          "title": "Meet the coaches",
+          "note": "Every team's coaching staff, from the Men's First to the junior programme.",
+          "slides": [
+            "media/svc-coaches-01.jpg",
+            "media/svc-coaches-02.jpg",
+            "media/svc-coaches-03.jpg",
+            "media/svc-coaches-04.jpg",
+            "media/svc-coaches-05.jpg",
+            "media/svc-coaches-06.jpg",
+            "media/svc-coaches-07.jpg",
+            "media/svc-coaches-08.jpg",
+            "media/svc-coaches-09.jpg",
+            "media/svc-coaches-10.jpg",
+            "media/svc-coaches-11.jpg",
+            "media/svc-coaches-12.jpg",
+            "media/svc-coaches-13.jpg",
+            "media/svc-coaches-14.jpg"
+          ]
+        }
+      ]
     },
     {
       "title": "Colour grading",

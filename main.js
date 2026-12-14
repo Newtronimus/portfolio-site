@@ -216,11 +216,13 @@
     const secHtml = secs.map(s => `<section class="p-section"><h2>${esc(s.title || "")}</h2>${s.note ? `<p class="p-note">${esc(s.note)}</p>` : ""}
       <div class="p-gallery">${s.images.map((src, n) => zoomImg(src, `${s.title || p.title} (${n + 1})`)).join("")}</div></section>`).join("");
 
-    const carHtml = (car.panorama || slides.length) ? `<section class="p-section"><h2>${esc(car.title || "Carousel")}</h2>${car.note ? `<p class="p-note">${esc(car.note)}</p>` : ""}
-      ${car.panorama ? `<div class="pano">${zoomImg(car.panorama, "Carousel as one panorama")}</div>` : ""}
-      ${slides.length ? `<div class="car"><div class="car-track" tabindex="0" aria-label="Carousel slides">${slides.map((s, n) =>
-        `<figure class="car-slide"><img src="${esc(s)}" alt="Slide ${n + 1} of ${slides.length}" loading="lazy" decoding="async"></figure>`).join("")}</div>
-        <div class="car-ctl"><button type="button" class="car-prev" aria-label="Previous slide">←</button><span class="car-count">1 / ${slides.length}</span><button type="button" class="car-next" aria-label="Next slide">→</button><span class="car-hint">Swipe or use the arrows</span></div></div>` : ""}</section>` : "";
+    const strips = [].concat(p.carousels || []);
+    if (slides.length || car.panorama) strips.unshift({ title: car.title, note: car.note, slides: slides.length ? slides : [car.panorama] });
+    const carHtml = strips.map(s => ({ ...s, slides: (s.slides || []).filter(Boolean) })).filter(s => s.slides.length).map(s =>
+      `<section class="p-section"><h2>${esc(s.title || "Carousel")}</h2>${s.note ? `<p class="p-note">${esc(s.note)}</p>` : ""}
+      <div class="strip" tabindex="0" aria-label="${esc(s.title || "Carousel")}: drag or scroll sideways">${s.slides.map((src, n) =>
+        `<img src="${esc(src)}" alt="Slide ${n + 1} of ${s.slides.length}" loading="lazy" decoding="async" draggable="false">`).join("")}</div>
+      <p class="strip-hint"><span aria-hidden="true">←</span> Drag to explore <span aria-hidden="true">→</span></p></section>`).join("");
 
     const compHtml = comps.length ? `<section class="p-section"><h2>${esc(p.comparisonsTitle || "Before / after")}</h2>${p.comparisonsNote ? `<p class="p-note">${esc(p.comparisonsNote)}</p>` : ""}
       <div class="p-compare">${comps.map(x => baFigure(x, p.slug, p.colors)).join("")}</div></section>` : "";
@@ -238,15 +240,19 @@
       <a href="project.html?p=${encodeURIComponent(prev.slug)}"><small>← Previous</small><strong>${esc(prev.title)}</strong></a>
       <a class="next" href="project.html?p=${encodeURIComponent(next.slug)}"><small>Next →</small><strong>${esc(next.title)}</strong></a></nav>` : "";
 
+    const bg = p.bgVideo ? `<div class="p-bg" aria-hidden="true"><video src="${esc(p.bgVideo)}" muted loop playsinline preload="auto"${reduceMotion ? "" : " autoplay"}></video></div>` : "";
     root.innerHTML = `
+      <div class="p-top${bg ? " has-bg" : ""}">${bg}
       <a class="back" href="./#work">← All work</a>
       <header class="p-head">
         <span class="badge static">${p.type === "motion" ? '<i class="play" aria-hidden="true"></i>' : ""}${esc(typeLabel(p.type))}</span>
         <h1 class="p-title">${esc(p.title)}</h1>
         <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       </header>
+      ${bg && desc ? `<div class="p-text">${desc}</div>` : ""}
+      </div>
       ${media ? `<div class="p-media">${media}</div>` : ""}
-      ${desc ? `<div class="p-text">${desc}</div>` : ""}
+      ${!bg && desc ? `<div class="p-text">${desc}</div>` : ""}
       ${vidHtml}${secHtml}${carHtml}${compHtml}${baHtml}${proc}${pager}`;
 
     $$(".ba", root).forEach(b => {
@@ -254,16 +260,35 @@
       const set = () => b.style.setProperty("--pos", r.value + "%");
       r.addEventListener("input", set); set();
     });
-    $$(".car", root).forEach(c => {
-      const track = $(".car-track", c), count = $(".car-count", c), n = $$(".car-slide", c).length;
-      const step = () => { const s = $(".car-slide", c); return s ? s.getBoundingClientRect().width + 12 : track.clientWidth; };
-      const idx = () => Math.round(track.scrollLeft / step());
-      const go = d => track.scrollTo({ left: Math.max(0, Math.min(n - 1, idx() + d)) * step(), behavior: reduceMotion ? "auto" : "smooth" });
-      $(".car-prev", c).addEventListener("click", () => go(-1));
-      $(".car-next", c).addEventListener("click", () => go(1));
-      track.addEventListener("keydown", e => { if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); } if (e.key === "ArrowRight") { e.preventDefault(); go(1); } });
-      track.addEventListener("scroll", () => { count.textContent = `${Math.min(n, idx() + 1)} / ${n}`; }, { passive: true });
+    $$(".strip", root).forEach(s => {
+      let down = false, startX = 0, startL = 0, moved = 0, v = 0, lastX = 0, lastT = 0, raf = 0;
+      s.addEventListener("pointerdown", e => {
+        if (e.pointerType !== "mouse") return;
+        down = true; moved = 0; startX = lastX = e.clientX; startL = s.scrollLeft; lastT = performance.now(); v = 0;
+        cancelAnimationFrame(raf); s.classList.add("dragging"); s.setPointerCapture(e.pointerId);
+      });
+      s.addEventListener("pointermove", e => {
+        if (!down) return;
+        const dx = e.clientX - startX; moved = Math.max(moved, Math.abs(dx));
+        s.scrollLeft = startL - dx;
+        const now = performance.now(); v = (e.clientX - lastX) / Math.max(1, now - lastT); lastX = e.clientX; lastT = now;
+      });
+      const end = () => {
+        if (!down) return; down = false; s.classList.remove("dragging");
+        if (reduceMotion) return;
+        let vel = -v * 16;
+        const glide = () => { if (Math.abs(vel) < 0.5) return; s.scrollLeft += vel; vel *= 0.94; raf = requestAnimationFrame(glide); };
+        glide();
+      };
+      s.addEventListener("pointerup", end); s.addEventListener("pointercancel", end);
+      s.addEventListener("keydown", e => {
+        const step = s.clientWidth * 0.6;
+        if (e.key === "ArrowRight") { e.preventDefault(); s.scrollBy({ left: step, behavior: reduceMotion ? "auto" : "smooth" }); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); s.scrollBy({ left: -step, behavior: reduceMotion ? "auto" : "smooth" }); }
+      });
     });
+    const bgv = $(".p-bg video", root);
+    if (bgv && !reduceMotion) { const pr = bgv.play(); if (pr) pr.catch(() => {}); }
     root.addEventListener("click", e => {
       const z = e.target.closest(".zoom");
       if (z) openModal(`<img src="${esc(z.dataset.src)}" alt="">`, "is-image");
