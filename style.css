@@ -261,9 +261,8 @@ section.contact { padding-top: 0; }
 .p-videos figcaption strong { color: var(--text); }
 /* drag strips (carousels) */
 .strip { display: flex; gap: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain;
-  width: 100%; padding: 12px 0 12px 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--bg-2);
+  width: 100%; padding: 0; border: 0; background: var(--bg);
   cursor: grab; user-select: none; -webkit-user-select: none; outline-offset: 2px; }
-.strip::after { content: ""; flex: 0 0 12px; }
 .strip::-webkit-scrollbar { display: none; }
 .strip.dragging { cursor: grabbing; }
 .strip img { display: block; flex: none; height: clamp(260px, 52vh, 520px); width: auto; max-width: none; pointer-events: none; -webkit-user-drag: none; }
