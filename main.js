@@ -18,6 +18,7 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
   const paras = v => (Array.isArray(v) ? v : String(v || "").split(/\n\s*\n/)).map(t => String(t).trim()).filter(Boolean);
+  const areasOf = p => (Array.isArray(p.areas) ? p.areas : [p.areas]).map(a => String(a || "").trim()).filter(Boolean);
   const typeLabel = (t, plural) => t === "motion" ? "Motion" : t === "still" ? (plural ? "Stills" : "Still") : String(t || "");
 
   /* ---------- placeholders (shown until real images are added) ---------- */
@@ -105,9 +106,9 @@
   /* ---------- home page ---------- */
   function card(p, i) {
     const loop = p.loop && !reduceMotion ? `<video class="loop" src="${esc(p.loop)}" muted loop playsinline preload="none" aria-hidden="true"></video>` : "";
-    return `<a class="card${p.featured ? " featured" : ""}" href="project.html?p=${encodeURIComponent(p.slug)}" data-type="${esc(p.type)}">
+    return `<a class="card${p.featured ? " featured" : ""}" href="project.html?p=${encodeURIComponent(p.slug)}" data-areas="${esc(areasOf(p).join("|"))}">
       <div class="card-media">${img(p.thumb, p.title, p.slug, p.colors, "")}${loop}
-        <span class="badge">${p.type === "motion" ? '<i class="play" aria-hidden="true"></i>' : ""}${esc(typeLabel(p.type))}</span>
+        ${areasOf(p).length ? `<span class="badge">${p.loop ? '<i class="play" aria-hidden="true"></i>' : ""}${esc(areasOf(p)[0])}</span>` : ""}
       </div>
       <div class="card-info"><span class="num">${String(i + 1).padStart(2, "0")}</span><h3>${esc(p.title)}</h3><p>${esc(p.category || "")}${p.year ? ` · ${esc(p.year)}` : ""}</p></div>
     </a>`;
@@ -154,17 +155,17 @@
     const grid = $("#grid");
     grid.innerHTML = P.map(card).join("") || `<p class="empty">No projects yet.</p>`;
 
-    const types = [...new Set(P.map(p => p.type))];
+    const areas = [...new Set(P.flatMap(areasOf))];
     const filters = $("#filters");
-    if (filters && types.length > 1) {
-      const opts = [["all", "All", P.length], ...types.map(t => [t, typeLabel(t, true), P.filter(p => p.type === t).length])];
+    if (filters && areas.length > 1) {
+      const opts = [["all", "All", P.length], ...areas.map(a => [a, a, P.filter(p => areasOf(p).includes(a)).length])];
       filters.innerHTML = opts.map(([k, l, n], i) =>
         `<button class="chip" type="button" data-filter="${esc(k)}" aria-pressed="${i === 0}">${esc(l)}<span class="count">${n}</span></button>`).join("");
       filters.addEventListener("click", e => {
         const b = e.target.closest(".chip"); if (!b) return;
         $$(".chip", filters).forEach(c => c.setAttribute("aria-pressed", String(c === b)));
         const f = b.dataset.filter;
-        $$(".card", grid).forEach(c => (c.hidden = f !== "all" && c.dataset.type !== f));
+        $$(".card", grid).forEach(c => (c.hidden = f !== "all" && !c.dataset.areas.split("|").includes(f)));
       });
     }
     loops(grid);
@@ -260,7 +261,7 @@
       <div class="p-top${bg ? " has-bg" : ""}">${bg}
       <a class="back" href="./#work">← All work</a>
       <header class="p-head">
-        <span class="badge static">${p.type === "motion" ? '<i class="play" aria-hidden="true"></i>' : ""}${esc(typeLabel(p.type))}</span>
+        ${areasOf(p).length ? `<span class="badge static">${esc(areasOf(p).join(" · "))}</span>` : ""}
         <h1 class="p-title">${esc(p.title)}</h1>
         <dl class="meta">${meta.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
       </header>

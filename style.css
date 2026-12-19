@@ -159,7 +159,7 @@ section.work { padding-top: clamp(1.5rem, 4vw, 3rem); }
 
 .grid { display: grid; gap: clamp(2rem, 3.5vw, 2.75rem) clamp(1rem, 2vw, 1.5rem); grid-template-columns: 1fr; }
 @media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1040px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 1040px) { .grid:has(> .card:nth-child(7)) { grid-template-columns: repeat(3, 1fr); } }
 .card { display: block; text-decoration: none; -webkit-tap-highlight-color: transparent; }
 .card[hidden] { display: none; }
 .card.featured { grid-column: 1 / -1; }
