@@ -154,6 +154,8 @@
 
     const grid = $("#grid");
     grid.innerHTML = P.map(card).join("") || `<p class="empty">No projects yet.</p>`;
+    const rest = P.filter(p => !p.featured).length;
+    grid.dataset.cols = rest % 3 === 0 || rest % 2 === 1 ? "3" : "2";
 
     const areas = [...new Set(P.flatMap(areasOf))];
     const filters = $("#filters");

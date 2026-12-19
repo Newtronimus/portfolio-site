@@ -181,6 +181,69 @@
       ]
     },
     {
+      "title": "What's your favourite building?",
+      "slug": "favourite-building",
+      "type": "motion",
+      "featured": false,
+      "areas": [
+        "Videography"
+      ],
+      "category": "YouTube Short, application for SUSU",
+      "year": "2025",
+      "tools": [
+        "Scriptwriting",
+        "Directing",
+        "Shooting in log",
+        "Colour grading",
+        "Editing"
+      ],
+      "thumb": "media/fav-thumb.jpg",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "RpKsVH56Nqw",
+        "src": "",
+        "ratio": "9/16"
+      },
+      "images": [],
+      "description": "A 105-second short I made as my application to become a Student Social Media Content Producer at SUSU, the University of Southampton's students' union. I got the job.\n\nIt plays like a classic campus vox pop. A presenter walks around Highfield Campus asking students one simple question, what their favourite building is, and the answers don't go the way you'd expect. None of it is real: every interview is scripted, and every student is one of my friends acting.\n\nI did all of it myself. I wrote the script, cast and directed my friends, shot everything in log, colour graded the footage and edited it together, captions included.",
+      "sections": [
+        {
+          "title": "Setting the scene",
+          "note": "It opens like a real campus explainer, with a location title and the presenter heading out. Borrowing that familiar format makes the jokes land when the interviews start going sideways.",
+          "images": [
+            "media/fav-title.jpg",
+            "media/fav-presenter.jpg",
+            "media/fav-pond.jpg"
+          ]
+        },
+        {
+          "title": "The interviews",
+          "note": "Every interview was written in advance, then shot handheld and close with the mic in frame, so it feels spontaneous.",
+          "images": [
+            "media/fav-b100.jpg",
+            "media/fav-window.jpg",
+            "media/fav-stags.jpg"
+          ]
+        },
+        {
+          "title": "Cutaways and callbacks",
+          "note": "Quick cutaways and reaction shots keep the pace up for a short-form feed, and running jokes come back later in the video.",
+          "images": [
+            "media/fav-katseye.jpg",
+            "media/fav-pigeon.jpg",
+            "media/fav-b35.jpg"
+          ]
+        }
+      ],
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
       "title": "Colour grading",
       "slug": "colour-grading",
       "type": "still",
