@@ -90,13 +90,23 @@ content:
             description: "Lowercase with dashes, no spaces, must be unique, e.g. glass-garden"
             type: string
             required: true
+          - name: areas
+            label: Areas of work (used for the filters; the first one shows on the card)
+            type: select
+            options:
+              multiple: true
+              creatable: true
+              values:
+                - Software engineering
+                - Digital art & design
+                - Photography
           - name: type
-            label: Kind of work
+            label: Main media (video or image)
             type: select
             options:
               values:
-                - { value: motion, label: Motion (video) }
-                - { value: still, label: Still (image) }
+                - { value: motion, label: Video }
+                - { value: still, label: Image }
           - name: category
             label: Category (e.g. Poster, Title sequence)
             type: string
