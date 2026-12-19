@@ -102,7 +102,28 @@
         "after": "",
         "caption": ""
       },
-      "process": [],
+      "process": [
+        {
+          "src": "media/svc-process-set.jpg",
+          "title": "Building the set",
+          "caption": "A green screen and lighting rig set up in a sports hall. I lit and staged it so every shot came out consistent and easy to cut out."
+        },
+        {
+          "src": "media/svc-process-shoot.jpg",
+          "title": "Shooting 100 people",
+          "caption": "Over 1,400 frames across five teams and the committee. Everyone also did motion shots, which became the MVP videos."
+        },
+        {
+          "src": "media/svc-process-three.jpg",
+          "title": "Three looks each",
+          "caption": "A neutral shot, a smile and a pose for every person, so each post could match its mood."
+        },
+        {
+          "src": "media/svc-process-post.jpg",
+          "title": "From raw to post",
+          "caption": "I touched up each photo in Lightroom and Photoshop and removed the background, ready to drop into match day, results and MVP posts."
+        }
+      ],
       "bgVideo": "media/svc-bg-laurence.mp4",
       "carousels": [
         {
@@ -151,7 +172,9 @@
             "media/svc-coaches-14.jpg"
           ]
         }
-      ]
+      ],
+      "processTitle": "Media Day",
+      "processNote": "Almost every post on this page started on one day. I organised a Media Day that brought five teams and the committee, around 100 people, into one sports hall. I did all of the photography myself, set up the lighting and ran the stage, then edited everything in Lightroom and Photoshop so the club had a library of photos to use all season."
     },
     {
       "title": "Colour grading",

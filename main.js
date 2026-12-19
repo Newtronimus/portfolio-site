@@ -246,9 +246,9 @@
     const baHtml = ba ? `<section class="p-section"><h2>Before / after</h2>${baFigure(ba, p.slug, p.colors)}</section>` : "";
 
     const steps = (p.process || []).filter(s => s && (s.src || s.caption));
-    const proc = steps.length ? `<section class="p-section"><h2>Process</h2><div class="process">${steps.map((s, n) => `<figure>${
-      s.src ? zoomImg(s.src, s.caption || "Process shot") : `<div class="ph-box">${ph(p.slug + n, p.colors, "Process shot")}</div>`
-    }${s.caption ? `<figcaption>${esc(s.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
+    const proc = steps.length ? `<section class="p-section"><h2>${esc(p.processTitle || "Process")}</h2>${p.processNote ? paras(p.processNote).map(t => `<p class="p-note">${esc(t)}</p>`).join("") : ""}<div class="process">${steps.map((s, n) => `<figure>${
+      s.src ? zoomImg(s.src, s.title || s.caption || "Process shot") : `<div class="ph-box">${ph(p.slug + n, p.colors, "Process shot")}</div>`
+    }${s.title || s.caption ? `<figcaption>${s.title ? `<strong><span class="step-n">${String(n + 1).padStart(2, "0")}</span> ${esc(s.title)}</strong>` : ""}${s.title && s.caption ? "<br>" : ""}${s.caption ? esc(s.caption) : ""}</figcaption>` : ""}</figure>`).join("")}</div></section>` : "";
 
     const prev = P[(i - 1 + P.length) % P.length], next = P[(i + 1) % P.length];
     const pager = P.length > 1 ? `<nav class="pager" aria-label="More projects">
@@ -268,7 +268,7 @@
       </div>
       ${media ? `<div class="p-media">${media}</div>` : ""}
       ${!bg && desc ? `<div class="p-text">${desc}</div>` : ""}
-      ${vidHtml}${secHtml}${carHtml}${compHtml}${baHtml}${proc}${pager}`;
+      ${proc}${vidHtml}${secHtml}${carHtml}${compHtml}${baHtml}${pager}`;
 
     $$(".ba", root).forEach(b => {
       const r = $("input", b);
