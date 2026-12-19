@@ -260,6 +260,12 @@ content:
               - name: caption
                 label: Caption
                 type: string
+          - name: processTitle
+            label: Process section heading (optional, defaults to "Process")
+            type: string
+          - name: processNote
+            label: Process intro text (optional)
+            type: text
           - name: process
             label: Process shots (optional)
             type: object
@@ -268,6 +274,9 @@ content:
               - name: src
                 label: Image
                 type: image
+              - name: title
+                label: Step title
+                type: string
               - name: caption
                 label: Caption
                 type: string
