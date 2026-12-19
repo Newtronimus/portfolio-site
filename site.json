@@ -1,35 +1,24 @@
 {
   "name": "Caleb Pacheco",
-  "role": "Photoshop \u00b7 After Effects",
-  "tagline": "Digital artist making photo manipulations, posters and motion graphics.",
-  "bio": "I'm a digital artist who likes building worlds that don't quite exist: surreal composites in Photoshop and moving pieces in After Effects.\n\nWrite a couple of lines here about what you love making, what you're learning right now, and what kind of projects you'd like to work on.",
+  "role": "Photoshop · After Effects",
+  "tagline": "I make all kinds of digital creations - websites, videos, motion graphics, software, etc.",
+  "bio": "I'm a digital designer and software engineer. I like making things and when I'm not working towards my software engineering degree, my interests jump quite frequently.\n\nI've been drawing and video editing since I was a child, and my passion in those fields has brought to life an extensive catalogue of skills and software I excel at.",
   "tools": [
     "Photoshop",
     "After Effects",
     "Premiere Pro",
     "Illustrator",
-    "Lightroom"
+    "Lightroom",
+    "DaVinci Resolve"
   ],
-  "email": "hello@yourdomain.com",
+  "email": "c.dspm2001@gmail.com",
   "socials": [
     {
-      "label": "Instagram",
-      "url": "https://instagram.com/yourhandle"
-    },
-    {
-      "label": "Vimeo",
-      "url": "https://vimeo.com/yourhandle"
-    },
-    {
-      "label": "Behance",
-      "url": ""
+      "label": "Behance"
     }
   ],
   "reel": {
-    "type": "youtube",
-    "id": "",
-    "src": ""
+    "type": "youtube"
   },
-  "heroLoop": "",
   "heroImage": "media/hero-caleb.jpg"
 }
