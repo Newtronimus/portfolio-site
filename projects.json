@@ -234,6 +234,70 @@
       "process": []
     },
     {
+      "title": "Pancake VB",
+      "slug": "pancake-vb",
+      "type": "still",
+      "featured": false,
+      "category": "Web app, personal project",
+      "year": "2024",
+      "tools": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "Leaflet",
+        "Bootstrap",
+        "Photoshop",
+        "Excel"
+      ],
+      "thumb": "media/pancake-thumb.jpg",
+      "loop": "",
+      "video": {
+        "type": "youtube",
+        "id": "",
+        "src": "",
+        "ratio": "16/9"
+      },
+      "images": [],
+      "description": "Pancake is a web app for finding volleyball sessions near you. I built it over a summer to teach myself how to make a web app from scratch, in HTML, CSS and JavaScript.\n\nThe idea came from playing. The apps people in the UK use to find volleyball are hard to search, and none of them can match you to sessions based on the position you play. Pancake puts every venue on a map. Pick a court and a panel slides in with its details: the club that runs it, whether it's verified, what kind of venue it is and a quality rating. Each player keeps a position stack, their first, second and third choice of position, so sessions could later be suggested to suit them.\n\nIt was mostly a test ground for ideas while I learnt to code. I designed the screens in Photoshop first, then built them by hand. The map runs on Leaflet with a verified-club marker I drew myself, the layout uses Bootstrap, and the login panel, map and profile menu each have their own animations. On phones the navigation rearranges itself to fit.\n\nOnce the academic year started I had less and less time, so the user database and the final polish are still unfinished. I'm proud that I made all of it from scratch. The front end was the most fun part, along with working out why the map wouldn't behave and getting my head around object-oriented code.",
+      "sections": [
+        {
+          "title": "The app",
+          "note": "The landing page, and the main screen once you're in. The photos are from SUVC matches.",
+          "images": [
+            "media/pancake-home.jpg",
+            "media/pancake-app.jpg"
+          ]
+        },
+        {
+          "title": "Details",
+          "note": "A player's position stack, the card for a venue, and the verified-club map marker.",
+          "images": [
+            "media/pancake-details.jpg"
+          ]
+        },
+        {
+          "title": "Design",
+          "note": "The first concept, made in Photoshop before I wrote any code.",
+          "images": [
+            "media/pancake-concept.jpg"
+          ]
+        },
+        {
+          "title": "Rating courts",
+          "note": "Not every sports hall is good for volleyball. I built a weighted scoring model in Excel: each venue is rated on thirteen factors, and the weights decide how much each one counts towards its overall quality rating. The floor and the net matter most.",
+          "images": [
+            "media/pancake-rating.jpg"
+          ]
+        }
+      ],
+      "beforeAfter": {
+        "before": "",
+        "after": "",
+        "caption": ""
+      },
+      "process": []
+    },
+    {
       "title": "Neon Requiem",
       "slug": "neon-requiem",
       "type": "motion",
