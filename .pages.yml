@@ -100,6 +100,7 @@ content:
                 - Software engineering
                 - Digital art & design
                 - Photography
+                - Videography
           - name: type
             label: Main media (video or image)
             type: select
